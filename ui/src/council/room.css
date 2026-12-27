@@ -1,0 +1,174 @@
+.room {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) clamp(300px,25vw,358px);
+  grid-template-rows:minmax(0,1fr);
+  gap:var(--gap);
+  height:100%;min-height:500px;max-width:1600px;margin:auto;
+}
+/* A model ID can be far wider than either column. Size the panes from
+   the window, and give only the text between the controls room to shrink. */
+.room-left,.room-side {display:grid;grid-template-columns:minmax(0,1fr);min-width:0;min-height:0}
+.room-left {gap:var(--gap);grid-template-rows:minmax(258px,1fr) clamp(170px,23vh,239px)}
+.room-side {
+  --side-inset:clamp(17px,1.55vw,22px);
+  --row-inset:10px;
+  grid-template-rows:minmax(0,1fr) auto;
+  container:roster / inline-size;
+}
+.room-side :is(.participant-panel,.role-panel,.section-title,.participant-list,.planner-row,.discussion-options,.segments) {
+  min-width:0;
+}
+.composer {
+  display:flex;min-width:0;min-height:0;flex-direction:column;
+  padding:19px 22px 16px;transition:border-color .2s,box-shadow .2s
+}
+.composer:focus-within {border-color:var(--seed-strong);box-shadow:0 0 0 3px var(--seed-soft)}
+.composer-label,.compose-bar,.section-title {display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none}
+.composer-label label,.section-title h2 {display:inline-flex;align-items:center;gap:9px;color:var(--paper);font-weight:650;font-size:15px;letter-spacing:-.02em}
+.composer-label small {font-size:11px;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+.composer textarea {
+  resize:none;flex:1;min-height:26px;width:100%;background:none;
+  font-size:clamp(15px,1.18vw,18px);letter-spacing:-.012em;font-weight:490;line-height:1.62;
+  margin:11px 0;padding:1px 0;border:none;outline:none;caret-color:var(--accent);
+  overflow-wrap:anywhere;overscroll-behavior:contain
+}
+.composer textarea::placeholder {color:var(--muted)}
+.peer-option {display:flex;align-items:center;gap:9px;font-weight:570;font-size:12.5px;color:var(--text)}
+.compose-bar .review {margin-left:auto;min-height:39px;padding:0 17px;gap:12px;font-size:13.5px;border-radius:11px}
+.participant-panel {display:flex;flex-direction:column;min-height:0;padding:19px 0 14px}
+.participant-panel>.section-title,.participant-hint,.participant-panel>.text-btn {margin-inline:var(--side-inset)}
+.participant-panel .section-title {display:grid;grid-template-columns:minmax(0,1fr) max-content}
+.section-title h2 {min-width:0;line-height:1.4}
+.counter {
+  display:inline-grid;place-items:center;min-width:21px;height:20px;padding:0 6px;border-radius:7px;
+  background:var(--seed-tint);color:var(--accent);font-size:12px;font-weight:650;font-variant-numeric:tabular-nums
+}
+.section-title .text-btn {
+  font-size:12.5px;font-weight:590;color:var(--accent);
+  min-width:47px;min-height:29px;border-radius:8px;padding:4px 10px;
+  background:var(--seed-soft);border:1px solid var(--seed-border);line-height:1.25;white-space:nowrap
+}
+.section-title .text-btn:hover:not(:disabled) {border-color:var(--seed-strong);background:var(--seed-tint)}
+.participant-hint,.role-help {font-size:12px;line-height:1.55;color:var(--muted);font-weight:470}
+.participant-hint {margin-top:5px;flex:none;text-wrap:pretty}
+.participant-list {
+  display:flex;flex-direction:column;gap:5px;min-height:0;flex:1 1 0;
+  padding:3px calc(var(--side-inset) - var(--row-inset));
+  margin-top:13px;overflow-y:auto;overflow-x:hidden;
+  overscroll-behavior:contain;scroll-padding-block:4px;
+}
+/* No permanent gutter. Long rosters keep normal wheel and keyboard scrolling. */
+.participant-list::-webkit-scrollbar {width:4px}
+.participant-list:not(:hover):not(:focus-within)::-webkit-scrollbar-thumb {background-color:transparent}
+.participant {
+  --columns:28px minmax(0,1fr) 28px 22px;
+  --cell-gap:7px;
+  display:grid;grid-template-columns:var(--columns);column-gap:var(--cell-gap);
+  align-items:center;padding-inline:var(--row-inset);position:relative;
+  flex:0 1 clamp(64px,8.8vh,79px);min-width:0;min-height:53px;
+  border-radius:12px;transition:background .17s,box-shadow .17s
+}
+.participant:not(.selected):not(.unavailable):hover {background:var(--highlight)}
+.participant.selected {background:var(--seed-soft);box-shadow:inset 0 0 0 1px var(--seed-border)}
+.participant.selected:hover {background:var(--seed-tint);box-shadow:inset 0 0 0 1px var(--seed-border)}
+.pick-person {
+  grid-area:1 / 1 / 2 / -1;display:grid;grid-template-columns:var(--columns);column-gap:var(--cell-gap);
+  align-items:center;align-self:stretch;min-width:0;touch-action:none;cursor:grab;
+  border-radius:inherit;line-height:1.3
+}
+.pick-person::before {content:"";position:absolute;inset:0;border-radius:inherit}
+.pick-person>.logo {justify-self:center}
+.identity {display:flex;flex-direction:column;gap:4px;padding-left:4px;min-width:0;position:relative}
+.identity b {color:var(--ink);font-weight:620;font-size:14px}
+.identity small {font-size:12px;line-height:1.38;letter-spacing:0}
+.participant.selected .identity b {color:var(--paper)}
+.participant.selected .identity small {color:var(--text)}
+.join-sign {grid-column:4;display:grid;place-items:center;width:21px;height:21px;border-radius:50%;color:var(--muted);justify-self:center}
+.participant.selected .join-sign {background:var(--primary);color:var(--on-primary)}
+.participant .details {grid-area:1 / 3;position:relative;z-index:1;justify-self:center;width:28px;height:28px;color:var(--muted)}
+.participant:hover .details,.participant .details:focus-visible {color:var(--ink)}
+.participant .details:hover:not(:disabled) {background:var(--seed-tint)}
+.check {display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border:1px solid var(--stroke-focus);border-radius:5px;color:var(--field);flex-shrink:0}
+.check.checked {background:var(--primary);border-color:var(--primary-end)}
+.check.checked svg {stroke-width:2.7}
+.role-panel {display:flex;flex-direction:column;gap:13px;border-top:1px solid var(--line);margin-inline:var(--side-inset);padding:18px 0 20px}
+.planner-row {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,65%);align-items:center;gap:9px;font-size:12.5px;color:var(--text)}
+.planner-row>span {min-width:0;overflow-wrap:anywhere}
+.planner-row .select.labelled,.planner-row .segments.limits {min-width:0;width:100%;max-width:none}
+.role-help {overflow-wrap:anywhere;text-wrap:pretty}
+@media(max-width:1150px){
+  .room {grid-template-columns:minmax(0,1fr) 285px}
+}
+@media(max-width:990px){
+  .room {grid-template-columns:minmax(0,1fr) 263px}
+  .composer-label label,.section-title h2 {font-size:14px}
+  .compose-bar .review {padding:0 12px;gap:7px}
+}
+@container roster (max-width:304px) {
+  .participant-panel,.role-panel {--side-inset:15px;--row-inset:8px}
+  .participant {--columns:25px minmax(0,1fr) 26px 21px;--cell-gap:5px}
+  .pick-person>.logo {transform:scale(.89)}
+  .identity b {font-size:13px}
+  .identity small,.participant-hint,.role-help {font-size:11.5px}
+  .role-panel .segments button {gap:5px;padding-inline:6px}
+  .planner-row {grid-template-columns:minmax(0,1fr) minmax(0,63%);gap:6px;font-size:12px}
+}
+@media(max-height:780px){
+  .role-panel {gap:11px;padding:15px 0 16px}
+  .participant-panel {padding:15px 0 11px}
+  .participant-list {margin-top:9px;gap:4px}
+  .composer {padding:16px 19px 14px}
+}
+@media(max-height:700px){
+  .room-left {grid-template-rows:minmax(256px,1fr) 156px}
+  .participant-panel {padding:12px 0 8px}
+  .participant-list {margin-top:6px;gap:3px}
+  .participant {min-height:48px}
+  .identity {gap:2px}
+  .identity b {font-size:13px}
+  .identity small {font-size:11px}
+  .role-panel {gap:9px;padding:12px 0}
+  .role-panel .select {height:32px}
+  .role-help {font-size:11.5px;line-height:1.46}
+  .composer {padding:14px 16px 12px}
+  .composer textarea {margin:8px 0}
+  .compose-bar .review {min-height:35px}
+}
+
+.roster-search {margin:10px var(--side-inset) 0;min-width:0;flex:none}
+.roster-search .search {min-height:31px;gap:7px;padding:0 9px;font-size:12px;border-radius:9px;background:var(--field);border-color:var(--line)}
+.roster-search .search:focus-within {border-color:var(--seed-strong);box-shadow:0 0 0 2px var(--seed-soft)}
+.roster-search .search input {min-height:29px;min-width:0;font:inherit}
+.roster-search .search input::-webkit-search-cancel-button {-webkit-appearance:none}
+.roster-search .search>svg {width:14px;height:14px}
+.roster-search .search .icon-btn {width:23px;height:23px}
+.empty-roster {text-align:center;color:var(--muted);padding:24px 12px;font-size:12.5px}
+.person-name {display:flex;gap:6px;align-items:center;min-width:0;line-height:1.28}
+.person-name b {min-width:0}
+.agent-indicator,.api-indicator {display:inline-flex;align-items:center;justify-content:center;flex:none}
+.agent-indicator {color:var(--green)}
+.api-indicator {font:650 9px/1.1 var(--mono);letter-spacing:.025em;color:var(--accent);background:var(--seed-tint);border:1px solid var(--seed-border);padding:2px 4px;border-radius:5px}
+@media(max-height:780px) {
+  .roster-search {margin-top:7px}
+  .participant-list {margin-top:6px}
+  .participant {min-height:49px}
+}
+@media(max-height:700px) {
+  .roster-search {margin-top:6px}
+  .participant {min-height:45px}
+  .role-panel {gap:8px}
+}
+/* Linked OpenCode and the direct API can both speak. Keep a deliberate way
+   to unseat only the direct connection, even when it is outside the list. */
+.shared-api {
+  display:grid;flex:none;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;
+  gap:6px;margin:8px var(--side-inset) 0;min-width:0;color:var(--text);
+  font-size:12px;font-weight:530;line-height:1.35
+}
+.shared-api>svg {color:var(--accent)}
+.shared-api button {
+  display:flex;align-items:center;gap:4px;min-height:26px;
+  border-radius:7px;padding:2px 6px;color:var(--accent);font-weight:590;
+  font-size:11.5px;background:var(--seed-soft);white-space:nowrap
+}
+.shared-api button:hover {background:var(--seed-tint)}

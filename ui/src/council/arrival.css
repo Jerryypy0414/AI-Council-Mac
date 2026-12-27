@@ -1,0 +1,35 @@
+.arrival {
+  display:block;position:fixed;inset:0;z-index:15000;overflow:hidden;isolation:isolate;
+  width:100vw;height:100vh;padding:0;border:0;border-radius:0;
+  color:white;cursor:pointer;
+  background:radial-gradient(ellipse at 50% 45%,#171d3a 0%,#0c0e1b 47%,#080910 88%);
+  animation:arrive-fade 2.06s ease both;
+  --rise:cubic-bezier(.15,.78,.12,1);
+}
+.arrival:focus-visible {outline-offset:-4px}
+.arrival .emblem,.emblem-orbit,.light-pool,.signal-lines {
+  position:absolute;top:calc(50% - 29px);left:50%;pointer-events:none;
+}
+.arrival .emblem {display:block;width:103px;height:103px;margin:-51.5px;filter:drop-shadow(0 8px 26px #7570ff69);animation:brand-unfold 1.94s cubic-bezier(.14,.7,.15,1) both}
+.arrival .emblem svg {overflow:visible;width:100%;height:100%;display:block}
+.arrival .facet {isolation:isolate}
+.arrival .facet>path {transform-box:view-box;transform-origin:50% 50%;animation:fold-in .97s var(--rise) backwards}
+.arrival .facet:nth-of-type(2)>path {animation-delay:.045s}
+.arrival .facet:nth-of-type(3)>path {animation-delay:.087s}
+.arrival .facet:nth-of-type(4)>path {animation-delay:.128s}
+.light-pool {margin:-335px;width:670px;height:670px;border-radius:50%;background:radial-gradient(circle,#8486ff5a 0%,#534cea25 32%,#4037ef00 70%);animation:halo-rise 1.97s ease both}
+.emblem-orbit i {position:absolute;inset:-174px;border:1px solid #a9beff4d;border-radius:100%;animation:trace-orbit 1.55s cubic-bezier(.25,.4,.13,1) both}
+.emblem-orbit i:before {content:"";position:absolute;top:50%;left:0;width:5px;height:5px;margin:-2.5px;background:#bbd7ff;box-shadow:0 0 14px 4px #57afffa8;border-radius:50%}
+.emblem-orbit i:nth-child(2){inset:-202px;animation-delay:.084s;border-color:#aa8af540}
+.emblem-orbit i:nth-child(2):before {top:0;left:50%;background:#d9aeff}
+.emblem-orbit i:nth-child(3){inset:-233px;animation-delay:.19s;border-color:#bbe1ff36}
+.emblem-orbit i:nth-child(3):before {left:100%;top:50%}
+.signal-lines i {position:absolute;display:block;top:0;left:0;width:2px;height:2px;background:#d4dfff;box-shadow:0 0 5px #aaaaff80;border-radius:50%;animation:converge .99s cubic-bezier(.45,.03,.12,.96) both}
+.opening-name {position:absolute;top:calc(50% + 46px);left:0;width:100%;color:#f6f6ff;font:515 42px/1.18 var(--brand);font-optical-sizing:auto;letter-spacing:-.037em;text-align:center;animation:name-in .67s .55s var(--rise) both}
+@keyframes arrive-fade {0%,76%{opacity:1}100%{opacity:0}}
+@keyframes brand-unfold {0% {transform:rotate(-68deg) scale(.46)}51%,82%{transform:none}100%{transform:scale(1.115)}}
+@keyframes fold-in {0%{opacity:0;transform:rotate(-111deg) translate(-550px,-260px) scale(.5)}65%{opacity:1}100%{transform:none}}
+@keyframes halo-rise {0%,100%{opacity:0;transform:scale(.68)}45%{opacity:1;transform:scale(1)}81%{opacity:.57;transform:scale(1.09)}}
+@keyframes trace-orbit {0%{opacity:0;transform:scale(1.39) rotate(-116deg)}31%{opacity:.74}78%,100%{opacity:0;transform:scale(.29) rotate(128deg)}}
+@keyframes converge {0%{opacity:0;scale:1.17}38%{opacity:.68}100%{opacity:0;scale:.14}}
+@keyframes name-in {from {transform:translateY(13px);opacity:0;filter:blur(4px)}to{transform:none;opacity:1;filter:none}}

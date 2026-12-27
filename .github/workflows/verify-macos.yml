@@ -1,0 +1,51 @@
+name: Verify macOS package
+on:
+  workflow_dispatch:
+    inputs:
+      download:
+        description: Check a published tag instead of building the checked-out source (optional)
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Apple silicon · macOS
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Machine and development tools
+        run: |
+          sw_vers
+          [[ "$(uname -m)" == arm64 ]]
+          swift --version
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        if: inputs.download == ''
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Install from the lockfile
+        if: inputs.download == ''
+        working-directory: ui
+        run: npm ci --ignore-scripts --no-fund --no-audit
+      - name: Check Swift, Keychain, loopback HTTP, discussion engine and UI
+        if: inputs.download == ''
+        run: bash desktop/council/test.sh
+      - name: Build and sign a clean Apple silicon package
+        if: inputs.download == ''
+        run: bash desktop/council/build.sh portable
+      - name: Retrieve the published archive and checksum
+        if: inputs.download != ''
+        env:
+          TAG: ${{ inputs.download }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern AI-Council-macOS-arm64.zip --pattern SHA256SUMS.txt --dir dist
+      - name: Verify the ZIP, launch the native binary and load its interface in WebKit
+        run: bash desktop/council/Tests/verify-portable.sh
